@@ -4,6 +4,7 @@ import { RotateCcwIcon, Volume2Icon, VolumeXIcon } from 'lucide-react';
 import { Doors } from './Doors';
 import { IntroOverlay } from './IntroOverlay';
 import { InvitationCard } from './InvitationCard';
+import { CoverPhotoSection } from './sections/CoverPhotoSection';
 import { InvitationSection } from './sections/InvitationSection';
 import { HostsSection } from './sections/HostsSection';
 import { EventsSection } from './sections/EventsSection';
@@ -72,6 +73,7 @@ export function InvitationExperience() {
           {/* Details, shown once the card is revealed */}
           {revealed &&
           <>
+              <CoverPhotoSection />
               <InvitationSection />
               <EventsSection />
               <HostsSection />

@@ -35,7 +35,7 @@ export const images = {
   card: '/card.jpg',
   backdrop: '/backdrop.jpg',
   // Couple photo shown after the opening card; set to '' to hide the section
-  couple: ''
+  couple: '/couple.jpg'
 };
 
 export const invitationMessage = [
