@@ -2,19 +2,19 @@ export const invitation = {
   bismillah: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
   bismillahTranslation: 'In the name of Allah, the Most Beneficent, the Most Merciful',
   tagline: ['Together', 'in faith'],
-  bride: 'Fathimath Famnaz',
-  groom: 'Mohammed Shakeeb',
-  ceremony: 'Wedding',
-  dateShort: '12 · 12 · 2026',
-  dateLong: '12 December 2026',
-  dateIso: '2026-12-12',
-  time: 'Saturday · 4:00 PM',
+  bride: 'Saifana',
+  groom: 'Rameez Agsar',
+  ceremony: 'Nikah',
+  dateShort: '09 · 01 · 2027',
+  dateLong: '9 & 10 January 2027',
+  dateIso: '2027-01-09',
+  time: 'Sat & Sun · After Maghrib',
   venueLabel: 'Venue:',
-  venue: 'Kamber House',
+  venue: 'Jasmin Mazil',
   ctaLabel: 'Open Invitation',
   ctaSub: 'Insha Allah',
   ctaHint: 'Tap to begin',
-  countdownTarget: '2026-12-12T16:00:00+05:30'
+  countdownTarget: '2027-01-09T18:30:00+05:30'
 };
 
 // Background song (YouTube), starts when the invitation is opened
@@ -35,85 +35,70 @@ export const images = {
   card: '/card.jpg',
   backdrop: '/backdrop.jpg',
   // Couple photo shown after the opening card; set to '' to hide the section
-  couple: '/couple.jpg'
+  couple: ''
 };
 
 export const invitationMessage = [
-{ text: 'In the name of Allah, the Most Beneficent, the Most Merciful. Mr. Ahmed Ali & Mrs. Zainaba cordially invite you to the wedding and reception of their son ' },
-{ text: 'Mohammed Shakeeb', emphasis: true },
+{ text: 'In the name of Allah, the Most Beneficent, the Most Merciful. Mr. Muhammed Saleem & Mrs. Rabiya K cordially invite you to the Nikah of their son ' },
+{ text: 'Rameez Agsar', emphasis: true },
 { text: ' with ' },
-{ text: 'Fathimath Famnaz', emphasis: true },
-{ text: ' (D/O Mr. M Muhammed Haji & Mrs. Ayishabi). Your gracious presence and prayers will make our celebration truly blessed.' }];
+{ text: 'Saifana', emphasis: true },
+{ text: ' (D/O Mr. Muhammed K & Mrs. Thahira M). Your gracious presence and prayers will make our celebration truly blessed.' }];
 
 
-export const keyDetails = [
-{ icon: 'calendar', label: 'Wedding Day', value: 'Saturday, 12 December 2026', note: 'Insha Allah' },
-{ icon: 'clock', label: 'Nikah Time', value: '4:00 PM', note: 'After Asr · Kamber House' },
-{ icon: 'moon', label: 'Hosts', value: 'Mr. Ahmed Ali & Mrs. Zainaba', note: 'Kamber House' },
-{ icon: 'calendar', label: 'Reception', value: 'Saturday, 12 December 2026', note: '6:00 PM – 9:00 PM · Kamber House' }] as
-const;
+export const keyDetails: ReadonlyArray<{icon: 'calendar' | 'clock' | 'pin' | 'moon'; label: string; value: string; note: string;}> = [];
 
 export const timeline = [
 {
-  date: 'Saturday, 12 December 2026 · Insha Allah',
-  title: 'Nikah',
-  time: '4:00 PM · After Asr',
-  place: 'Kamber House',
+  date: 'Saturday, 9 January 2027 · Insha Allah',
+  title: 'Nikah — Day 1',
+  time: 'After Maghrib',
+  place: 'Jasmin Mazil, Bekal, Haddad Nagar',
   description: 'Solemnised according to Islamic traditions and sacred wedding rituals.'
 },
 {
-  date: 'Saturday, 12 December 2026 · Insha Allah',
-  title: 'Reception',
-  time: '6:00 PM – 9:00 PM',
-  place: 'Kamber House',
-  description: 'Celebrate with us as we begin our new journey together.'
+  date: 'Sunday, 10 January 2027 · Insha Allah',
+  title: 'Nikah — Day 2',
+  time: 'After Maghrib',
+  place: 'Jasmin Mazil, Bekal, Haddad Nagar',
+  description: 'Celebrate with us as we begin our new journey together with family and well-wishers.'
 }];
 
 
 export const couple = {
   groom: {
     role: 'The Groom',
-    name: 'Mohammed Shakeeb',
-    lines: ['Son of Mr. Ahmed Ali & Mrs. Zainaba']
+    name: 'Rameez Agsar',
+    lines: ['Son of Mr. Muhammed Saleem & Mrs. Rabiya K']
   },
   bride: {
     role: 'The Bride',
-    name: 'Fathimath Famnaz',
-    lines: ['Daughter of Mr. M Muhammed Haji & Mrs. Ayishabi']
+    name: 'Saifana',
+    lines: ['Daughter of Mr. Muhammed K & Mrs. Thahira M']
   }
 };
 
 export const hosts: {first: string;second: string;address: string;phone?: string;note: string;} = {
-  first: 'Mr. Ahmed Ali',
-  second: 'Mrs. Zainaba',
-  address: 'Kamber House',
+  first: 'Mr. Muhammed Saleem',
+  second: 'Mrs. Rabiya K',
+  address: 'Jasmin Mazil, Bekal, Haddad Nagar',
   note: 'together with their families, relatives and well-wishers.'
 };
 
 export const events = [
 {
   label: 'Nikah',
-  day: 'Saturday',
-  date: '12 December 2026',
-  time: '4:00 PM · After Asr',
-  venue: 'Kamber House',
-  place: '',
-  description: "Join us for the sacred wedding ceremony as we begin our journey together with Allah's blessings.",
-  mapUrl: 'https://www.google.com/maps?q=12.4929256,74.995163&z=17&hl=en'
-},
-{
-  label: 'Reception',
-  day: 'Saturday',
-  date: '12 December 2026',
-  time: '6:00 PM – 9:00 PM',
-  venue: 'Kamber House',
-  place: '',
-  description: 'Join us as we celebrate the couple and their new beginning.',
-  mapUrl: 'https://www.google.com/maps?q=12.4929256,74.995163&z=17&hl=en'
+  day: 'Saturday & Sunday',
+  date: '9 & 10 January 2027',
+  time: 'After Maghrib',
+  venue: 'Jasmin Mazil',
+  place: 'Bekal, Haddad Nagar',
+  description: "Join us for the sacred Nikah ceremony as we begin our journey together with Allah's blessings.",
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Jasmin+Mazil+Bekal+Haddad+Nagar'
 }];
 
 
 export const closing = {
   blessing: 'May Almighty Allah bless this union with health, harmony, peace and happiness for a lifetime.',
-  dates: 'Wedding & Reception · 12 December 2026'
+  dates: 'Nikah · 9 & 10 January 2027 · After Maghrib'
 };

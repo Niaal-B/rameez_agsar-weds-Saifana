@@ -69,16 +69,16 @@ export function InvitationCard({ stage }: InvitationCardProps) {
       <GoldDust count={16} active={revealed} />
 
       <motion.div
-        className="relative flex h-full flex-col items-center justify-center px-10 pb-[14%] pt-[18%] text-center text-ink"
+        className="relative flex h-full flex-col items-center justify-center px-10 pb-[12%] pt-[25%] text-center text-ink"
         variants={container}
         initial="hidden"
         animate={visible ? 'show' : 'hidden'}>
         
-        <motion.p variants={item} dir="rtl" lang="ar" className="font-arabic text-[clamp(1.4rem,6vw,1.75rem)] text-gold-dark">
+        <motion.p variants={item} dir="rtl" lang="ar" className="font-arabic text-[clamp(1.2rem,5vw,1.5rem)] text-gold-dark [text-shadow:0_0_8px_rgba(251,243,226,0.95),0_0_16px_rgba(251,243,226,0.85)]">
           {invitation.bismillah}
         </motion.p>
 
-        <motion.p variants={item} className="mt-3 font-display text-[11px] uppercase leading-tight tracking-[0.25em] text-ink/80">
+        <motion.p variants={item} className="mt-2 font-display text-[11px] uppercase leading-tight tracking-[0.25em] text-ink/80">
           {invitation.tagline[0]}
           <br />
           {invitation.tagline[1]}
@@ -87,19 +87,21 @@ export function InvitationCard({ stage }: InvitationCardProps) {
           <Ornament className="mt-1 h-3 w-16 text-gold-dark" />
         </motion.div>
 
-        <motion.h1 className="mt-2 flex flex-col items-center" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.35 } } }}>
-          <motion.span variants={ink} className="whitespace-nowrap font-serif text-[clamp(1.6rem,7vw,2rem)] font-semibold leading-none text-ink [text-shadow:0_0_6px_rgba(251,243,226,0.9),0_0_14px_rgba(251,243,226,0.7)]">
+        <motion.h1 className="mt-3 flex flex-col items-center" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.35 } } }}>
+          <motion.span variants={ink} className="whitespace-nowrap font-display text-[clamp(1.3rem,5.6vw,1.7rem)] font-semibold uppercase tracking-[0.1em] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.85)]">
             {invitation.groom}
           </motion.span>
-          <motion.span variants={item} className="font-script text-[clamp(2.5rem,12vw,3.25rem)] leading-[1.1] text-gold-dark">
-            &amp;
+          <motion.span variants={item} className="my-1 flex items-center gap-3">
+            <span className="h-px w-8 bg-gold-dark/50" aria-hidden="true" />
+            <span className="font-script text-[clamp(1.75rem,8vw,2.2rem)] leading-none text-gold-dark">&amp;</span>
+            <span className="h-px w-8 bg-gold-dark/50" aria-hidden="true" />
           </motion.span>
-          <motion.span variants={ink} className="whitespace-nowrap px-2 font-script text-[clamp(2.5rem,11.5vw,3.1rem)] leading-[1] text-ink [text-shadow:0_0_6px_rgba(251,243,226,0.9),0_0_14px_rgba(251,243,226,0.7)]">
+          <motion.span variants={ink} className="whitespace-nowrap px-2 font-display text-[clamp(1.35rem,5.8vw,1.75rem)] font-semibold uppercase tracking-[0.12em] text-forest [text-shadow:0_1px_0_rgba(255,255,255,0.85)]">
             {invitation.bride}
           </motion.span>
         </motion.h1>
 
-        <motion.div variants={rule} className="mt-4 w-full">
+        <motion.div variants={rule} className="mt-3 w-full">
           <Ornament variant="line" className="mx-auto h-3 w-48 text-gold-dark" />
         </motion.div>
 

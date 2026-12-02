@@ -22,6 +22,7 @@ export function InvitationSection() {
         </p>
       </Reveal>
 
+      {keyDetails.length > 0 &&
       <ul className="mt-10 space-y-4">
         {keyDetails.map((d, i) => {
         const Icon = iconMap[d.icon];
@@ -38,6 +39,7 @@ export function InvitationSection() {
             </li>;
       })}
       </ul>
+      }
 
       <Reveal className="mt-12">
         <Countdown target={invitation.countdownTarget} />
