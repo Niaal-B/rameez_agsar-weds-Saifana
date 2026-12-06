@@ -6,15 +6,47 @@ export const invitation = {
   groom: 'Rameez Agsar',
   ceremony: 'Nikah',
   dateShort: '09 · 01 · 2027',
-  dateLong: '9 & 10 January 2027',
+  dateLong: '9 January 2027',
   dateIso: '2027-01-09',
-  time: 'Sat & Sun · After Maghrib',
+  time: 'Saturday · After Maghrib',
   venueLabel: 'Venue:',
   venue: 'Jasmin Mazil',
   ctaLabel: 'Open Invitation',
   ctaSub: 'Insha Allah',
   ctaHint: 'Tap to begin',
   countdownTarget: '2027-01-09T18:30:00+05:30'
+};
+
+export const heroCard = {
+  bismillahLines: ['IN THE NAME OF ALLAH, THE MOST', 'BENEFICENT AND MERCIFUL'],
+  hosts: 'Mr. Muhammed Salim & Mrs. Rabiya',
+  address: 'Jasmin Manzil, Haddad Nagar, Bekal',
+  mobile: 'MOB: 9496925933, 9446668844',
+  inviteLines: [
+    'We Cordially Invite You and Your Family to The',
+    'Wedding Ceremony of Our Beloved Son'
+  ],
+  groom: 'Rameez Agsar',
+  groomGrandparents: [
+    'Grand S/o Late Kalanad Moidu, Late Kadeeja',
+    '& Late Mudiakal Abbas, Beefathima'
+  ],
+  bride: 'Ayshath Saifana',
+  brideParents: [
+    'D/o Mr. Muhammed K & Mrs. Thahira. M',
+    'Nellikad House, Povval, PO Muliyar, Kasaragod'
+  ],
+  inshaAllah: 'Insha Allah',
+  ceremonyLine: 'Nikah After Maghrib',
+  date: {
+    month: 'JAN',
+    dayOfWeek: 'SATURDAY',
+    day: '09',
+    time: 'AT 6:30 PM',
+    year: '2027'
+  },
+  reception: 'Reception at our residence After Nikah',
+  bestWishes: 'Best wishes from: Friends & Relatives'
 };
 
 // Background song (YouTube), starts when the invitation is opened
@@ -51,17 +83,10 @@ export const keyDetails: ReadonlyArray<{icon: 'calendar' | 'clock' | 'pin' | 'mo
 export const timeline = [
 {
   date: 'Saturday, 9 January 2027 · Insha Allah',
-  title: 'Nikah — Day 1',
+  title: 'Nikah',
   time: 'After Maghrib',
   place: 'Jasmin Mazil, Bekal, Haddad Nagar',
   description: 'Solemnised according to Islamic traditions and sacred wedding rituals.'
-},
-{
-  date: 'Sunday, 10 January 2027 · Insha Allah',
-  title: 'Nikah — Day 2',
-  time: 'After Maghrib',
-  place: 'Jasmin Mazil, Bekal, Haddad Nagar',
-  description: 'Celebrate with us as we begin our new journey together with family and well-wishers.'
 }];
 
 
@@ -88,8 +113,8 @@ export const hosts: {first: string;second: string;address: string;phone?: string
 export const events = [
 {
   label: 'Nikah',
-  day: 'Saturday & Sunday',
-  date: '9 & 10 January 2027',
+  day: 'Saturday',
+  date: '9 January 2027',
   time: 'After Maghrib',
   venue: 'Jasmin Mazil',
   place: 'Bekal, Haddad Nagar',
@@ -100,5 +125,5 @@ export const events = [
 
 export const closing = {
   blessing: 'May Almighty Allah bless this union with health, harmony, peace and happiness for a lifetime.',
-  dates: 'Nikah · 9 & 10 January 2027 · After Maghrib'
+  dates: 'Nikah · 9 January 2027 · After Maghrib'
 };
