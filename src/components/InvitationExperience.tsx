@@ -8,6 +8,7 @@ import { CoverPhotoSection } from './sections/CoverPhotoSection';
 import { InvitationSection } from './sections/InvitationSection';
 import { HostsSection } from './sections/HostsSection';
 import { EventsSection } from './sections/EventsSection';
+import { RsvpSection } from './sections/RsvpSection';
 import { ClosingSection } from './sections/ClosingSection';
 import { images, music } from '../data/invitation';
 import { useYouTubeAudio } from '../hooks/useYouTubeAudio';
@@ -77,6 +78,7 @@ export function InvitationExperience() {
               <InvitationSection />
               <EventsSection />
               <HostsSection />
+              <RsvpSection />
               <ClosingSection />
             </>
           }

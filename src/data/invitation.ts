@@ -127,3 +127,12 @@ export const closing = {
   blessing: 'May Almighty Allah bless this union with health, harmony, peace and happiness for a lifetime.',
   dates: 'Nikah · 9 January 2027 · After Maghrib'
 };
+
+export const rsvp = {
+  eyebrow: 'Kindly Respond',
+  title: 'RSVP',
+  subtitle: 'Your presence and prayers mean the world to us. Please let us know if you will be joining.',
+  endpoint: import.meta.env.VITE_RSVP_ENDPOINT ?? '',
+  successTitle: 'JazakAllahu Khayran',
+  successMessage: 'Thank you for your response. We look forward to celebrating with you, Insha Allah.'
+};

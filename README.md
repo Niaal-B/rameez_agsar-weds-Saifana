@@ -28,3 +28,39 @@ and redeploy so WhatsApp previews point at it.
 
 WhatsApp caches previews: if you shared the link before the preview worked, test with a fresh
 URL such as `https://your-site.vercel.app/?v=2`.
+
+## Google Sheets RSVP Setup
+
+To save RSVP responses directly into a Google Spreadsheet:
+
+1. Create a new Google Sheet and open **Extensions → Apps Script**.
+2. Replace the default code with:
+
+```javascript
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Timestamp', 'Name', 'Phone', 'Attending', 'Guests', 'Message']);
+  }
+
+  sheet.appendRow([
+    new Date(),
+    data.name || '',
+    data.phone || '',
+    data.attending || '',
+    data.guests || '',
+    data.message || ''
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+3. Click **Deploy → New deployment → Web app**:
+   - **Execute as**: `Me`
+   - **Who has access**: `Anyone`
+4. Copy the Web App URL and set it as `VITE_RSVP_ENDPOINT` in `.env` (for local dev) and in Vercel **Project Settings → Environment Variables** (for production).
