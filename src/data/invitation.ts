@@ -51,8 +51,8 @@ export const heroCard = {
 
 // Background song (YouTube), starts when the invitation is opened
 export const music = {
-  youtubeId: 'r1L3H6peu8U',
-  startSeconds: 0
+  youtubeId: 'wlaZSx6tqRo',
+  startSeconds: 92
 };
 
 // Creator credit shown on the intro screen and footer
@@ -104,8 +104,8 @@ export const couple = {
 };
 
 export const hosts: {first: string;second: string;address: string;phone?: string;note: string;} = {
-  first: 'Mr. Muhammed Saleem',
-  second: 'Mrs. Rabiya K',
+  first: 'Kadeejath Rila Fathima',
+  second: 'Ayshath Maziya Sherin',
   address: 'Jasmin Mazil, Bekal, Haddad Nagar',
   note: 'together with their families, relatives and well-wishers.'
 };
