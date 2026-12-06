@@ -22,8 +22,8 @@ const item = {
 
 // Names "written" in with a left-to-right wipe
 const ink = {
-  hidden: { clipPath: 'inset(0 100% 0 0)', opacity: 0.4 },
-  show: { clipPath: 'inset(0 0% 0 0)', opacity: 1, transition: { duration: 1.05, ease: [0.65, 0, 0.35, 1] } }
+  hidden: { clipPath: 'inset(-25% 100% -25% -5%)', opacity: 0.4 },
+  show: { clipPath: 'inset(-25% -5% -25% -5%)', opacity: 1, transition: { duration: 1.05, ease: [0.65, 0, 0.35, 1] } }
 };
 
 function BotanicalCorner({ className }: { className?: string }) {
@@ -156,7 +156,7 @@ export function InvitationCard({ stage }: InvitationCardProps) {
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.25 } } }}>
           <motion.span
             variants={ink}
-            className="whitespace-nowrap px-2 font-script text-[clamp(2.05rem,9.2vw,2.75rem)] leading-[1.08] text-[#d6b36c] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]">
+            className="-my-1 whitespace-nowrap px-3 py-1 font-script text-[clamp(2.05rem,9.2vw,2.75rem)] leading-[1.28] text-[#d6b36c] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]">
             {heroCard.groom}
           </motion.span>
 
@@ -176,7 +176,7 @@ export function InvitationCard({ stage }: InvitationCardProps) {
 
           <motion.span
             variants={ink}
-            className="whitespace-nowrap px-2 font-script text-[clamp(2.05rem,9.2vw,2.75rem)] leading-[1.08] text-[#d6b36c] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]">
+            className="-my-1 whitespace-nowrap px-3 py-1 font-script text-[clamp(2.05rem,9.2vw,2.75rem)] leading-[1.28] text-[#d6b36c] drop-shadow-[0_1px_2px_rgba(0,0,0,0.22)]">
             {heroCard.bride}
           </motion.span>
 
