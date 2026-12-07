@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'framer-motion';
-import { ChevronLeftIcon, ChevronRightIcon, QuoteIcon, SparklesIcon } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { SparklesIcon, XIcon } from 'lucide-react';
 import { SectionHeading } from '../SectionHeading';
+import { GoldDust } from '../GoldDust';
 import { Reveal } from '../Reveal';
 import { wishesConfig } from '../../data/invitation';
 import type { WishItem } from '../../types/invitation';
@@ -11,200 +12,204 @@ type WishesSectionProps = {
   loading: boolean;
 };
 
-const AUTO_ADVANCE_MS = 4500;
-const ease = [0.23, 1, 0.32, 1] as const;
+function EditorialWish({
+  wish,
+  onSelect
+}: {
+  wish: WishItem;
+  onSelect: (wish: WishItem) => void;
+}) {
+  return (
+    <div className="flex shrink-0 items-center">
+      <button
+        type="button"
+        onClick={() => onSelect(wish)}
+        className="group flex w-[270px] shrink-0 flex-col items-center px-6 py-3 text-center transition-opacity duration-200 hover:opacity-85 focus:outline-none focus-visible:ring-1 focus-visible:ring-gold-light">
+        <p className="line-clamp-3 font-serif text-[1.18rem] italic leading-[1.6] text-ivory/95">
+          “{wish.message}”
+        </p>
+        <p className="mt-3.5 font-display text-[10px] uppercase tracking-[0.3em] text-gold-light">
+          — {wish.name}
+        </p>
+      </button>
 
-const slideVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? 56 : -56,
-    opacity: 0,
-    scale: 0.97
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.45, ease }
-  },
-  exit: (direction: number) => ({
-    x: direction > 0 ? -56 : 56,
-    opacity: 0,
-    scale: 0.97,
-    transition: { duration: 0.32, ease }
-  })
-};
+      {/* Hairline gold divider between wishes */}
+      <span
+        className="h-16 w-px shrink-0 bg-gradient-to-b from-transparent via-gold/40 to-transparent"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
 
-function formatWishDate(timestamp?: string): string | null {
-  if (!timestamp) return null;
-  const date = new Date(timestamp);
-  if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+function EditorialStream({
+  items,
+  reverse = false,
+  duration = 28,
+  paused,
+  onSelect
+}: {
+  items: WishItem[];
+  reverse?: boolean;
+  duration?: number;
+  paused: boolean;
+  onSelect: (wish: WishItem) => void;
+}) {
+  const reduceMotion = useReducedMotion();
+  const base = items.length < 3 ? [...items, ...items, ...items] : items;
+  const track = [...base, ...base];
+
+  if (reduceMotion) {
+    return (
+      <div className="flex overflow-x-auto px-4 py-2 [scrollbar-width:none]">
+        {items.map((wish, idx) => (
+          <EditorialWish key={`${wish.name}-${idx}`} wish={wish} onSelect={onSelect} />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-hidden py-1">
+      <motion.div
+        className="flex w-max items-center"
+        animate={paused ? undefined : { x: reverse ? ['-50%', '0%'] : ['0%', '-50%'] }}
+        transition={{
+          x: {
+            duration,
+            repeat: Infinity,
+            ease: 'linear'
+          }
+        }}>
+        {track.map((wish, idx) => (
+          <EditorialWish key={`${wish.name}-${idx}`} wish={wish} onSelect={onSelect} />
+        ))}
+      </motion.div>
+    </div>
+  );
 }
 
 export function WishesSection({ wishes, loading }: WishesSectionProps) {
-  const reduceMotion = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [paused, setPaused] = useState(false);
-  const prevLengthRef = useRef(wishes.length);
+  const [selectedWish, setSelectedWish] = useState<WishItem | null>(null);
 
-  // Jump to the newly added wish when a guest submits one
-  useEffect(() => {
-    if (wishes.length > prevLengthRef.current) {
-      setDirection(-1);
-      setIndex(0);
-    } else if (index >= wishes.length && wishes.length > 0) {
-      setIndex(0);
-    }
-    prevLengthRef.current = wishes.length;
-  }, [wishes.length, index]);
-
-  const paginate = useCallback(
-    (step: number) => {
-      if (wishes.length <= 1) return;
-      setDirection(step);
-      setIndex((prev) => (prev + step + wishes.length) % wishes.length);
-    },
-    [wishes.length]
-  );
-
-  const goTo = (target: number) => {
-    if (target === index || wishes.length <= 1) return;
-    setDirection(target > index ? 1 : -1);
-    setIndex(target);
-  };
-
-  useEffect(() => {
-    if (wishes.length <= 1 || paused || reduceMotion) return;
-    const timer = window.setInterval(() => paginate(1), AUTO_ADVANCE_MS);
-    return () => window.clearInterval(timer);
-  }, [wishes.length, paused, reduceMotion, paginate]);
-
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (info.offset.x < -40) paginate(1);
-    else if (info.offset.x > 40) paginate(-1);
-  };
-
-  const activeWish = wishes[index];
-  const formattedDate = activeWish ? formatWishDate(activeWish.timestamp) : null;
+  const topRow = wishes.length >= 4 ? wishes.filter((_, i) => i % 2 === 0) : wishes;
+  const bottomRow = wishes.length >= 4 ? wishes.filter((_, i) => i % 2 === 1) : [];
 
   return (
-    <section className="bg-cream px-6 pb-16 pt-14" aria-label="Warm Wishes">
-      <SectionHeading eyebrow={wishesConfig.eyebrow} title={wishesConfig.title} icon={SparklesIcon} />
+    <section className="relative overflow-hidden bg-forest pb-16 pt-14" aria-label="Warm Wishes">
+      <GoldDust count={14} />
 
-      <Reveal delay={0.08}>
-        <p className="mx-auto mt-6 max-w-[340px] text-center font-serif text-[1.08rem] italic leading-relaxed text-ink-soft">
-          {wishesConfig.subtitle}
-        </p>
-      </Reveal>
+      <div className="relative px-6">
+        <SectionHeading eyebrow={wishesConfig.eyebrow} title={wishesConfig.title} icon={SparklesIcon} tone="dark" />
+
+        <Reveal delay={0.08}>
+          <p className="mx-auto mt-4 max-w-[320px] text-center font-serif text-[1.05rem] italic leading-relaxed text-ivory/70">
+            {wishesConfig.subtitle}
+          </p>
+        </Reveal>
+      </div>
 
       <div
-        className="mt-8"
+        className="relative mt-9"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onTouchStart={() => setPaused(true)}
         onTouchEnd={() => setPaused(false)}>
         {loading ? (
-          <div
-            className="relative flex min-h-[190px] animate-pulse flex-col justify-center bg-paper-card px-6 py-7 shadow-[0_8px_24px_rgba(90,52,18,0.08)]"
-            aria-hidden="true">
-            <div className="pointer-events-none absolute inset-2 border border-gold/20" />
-            <div className="mx-auto h-3 w-3/4 rounded bg-gold/15" />
-            <div className="mx-auto mt-2.5 h-3 w-1/2 rounded bg-gold/15" />
-            <div className="mx-auto mt-5 h-2.5 w-28 rounded bg-gold/20" />
+          <div className="flex justify-center gap-10 overflow-hidden px-6 py-4" aria-hidden="true">
+            {[0, 1].map((idx) => (
+              <div key={idx} className="flex w-[220px] shrink-0 animate-pulse flex-col items-center">
+                <div className="h-3 w-4/5 rounded bg-gold/20" />
+                <div className="mt-2.5 h-3 w-3/5 rounded bg-gold/20" />
+                <div className="mt-4 h-2.5 w-24 rounded bg-gold/25" />
+              </div>
+            ))}
           </div>
         ) : wishes.length === 0 ? (
-          <Reveal delay={0.12}>
-            <div className="relative flex min-h-[170px] flex-col justify-center bg-paper-card px-6 py-8 text-center shadow-[0_8px_24px_rgba(90,52,18,0.08)]">
-              <div className="pointer-events-none absolute inset-2 border border-gold/25" aria-hidden="true" />
-              <QuoteIcon className="mx-auto h-5 w-5 text-gold/70" strokeWidth={1.4} aria-hidden="true" />
-              <p className="mt-3 font-serif text-base italic leading-relaxed text-ink-soft">
+          <div className="px-6 py-6 text-center">
+            <Reveal delay={0.12}>
+              <p className="mx-auto max-w-[300px] font-serif text-base italic leading-relaxed text-ivory/75">
                 {wishesConfig.emptyMessage}
               </p>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
+        ) : wishes.length === 1 ? (
+          <div className="flex justify-center px-6">
+            <EditorialWish wish={wishes[0]} onSelect={setSelectedWish} />
+          </div>
         ) : (
-          <>
-            <div className="relative overflow-hidden shadow-[0_8px_24px_rgba(90,52,18,0.08)]">
-              <AnimatePresence mode="wait" custom={direction} initial={false}>
-                <motion.article
-                  key={`${activeWish.name}-${activeWish.timestamp ?? index}`}
-                  custom={direction}
-                  variants={slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  drag={wishes.length > 1 ? 'x' : false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.2}
-                  onDragEnd={handleDragEnd}
-                  className="relative flex min-h-[190px] cursor-grab flex-col justify-center bg-paper-card px-7 py-8 text-center active:cursor-grabbing">
-                  <div className="pointer-events-none absolute inset-2 border border-gold/25" aria-hidden="true" />
-                  <QuoteIcon className="mx-auto h-4 w-4 text-gold/75" strokeWidth={1.5} aria-hidden="true" />
-                  <p className="relative mt-3 font-serif text-[1.1rem] italic leading-relaxed text-ink-deep">
-                    “{activeWish.message}”
-                  </p>
-                  <div className="relative mt-4 flex flex-col items-center">
-                    <span className="h-px w-10 bg-gold/40" aria-hidden="true" />
-                    <p className="mt-3 font-display text-xs uppercase tracking-[0.22em] text-forest">
-                      {activeWish.name}
-                    </p>
-                    {formattedDate && (
-                      <p className="mt-1 font-sans text-[10px] uppercase tracking-[0.18em] text-ink-soft/70">
-                        {formattedDate}
-                      </p>
-                    )}
-                  </div>
-                </motion.article>
-              </AnimatePresence>
-            </div>
+          <div className="relative space-y-5">
+            {/* Soft edge fade */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-forest to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-forest to-transparent"
+              aria-hidden="true"
+            />
 
-            {wishes.length > 1 && (
-              <div className="mt-5 flex items-center justify-between px-1">
-                <button
-                  type="button"
-                  onClick={() => paginate(-1)}
-                  aria-label="Previous wish"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 bg-paper-card text-forest transition-[background-color,transform] duration-150 ease-out hover:bg-gold/10 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-                  <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <div className="flex items-center gap-1.5" role="tablist" aria-label="Wish slides">
-                  {wishes.slice(0, 8).map((w, i) => {
-                    const isActive = i === index;
-                    return (
-                      <button
-                        key={`${w.name}-${i}`}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        aria-label={`Show wish ${i + 1}`}
-                        onClick={() => goTo(i)}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          isActive ? 'w-5 bg-forest' : 'w-1.5 bg-gold/45 hover:bg-gold'
-                        }`}
-                      />
-                    );
-                  })}
-                  {wishes.length > 8 && (
-                    <span className="ml-1 font-sans text-[10px] tracking-[0.12em] text-ink-soft">
-                      {index + 1}/{wishes.length}
-                    </span>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => paginate(1)}
-                  aria-label="Next wish"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 bg-paper-card text-forest transition-[background-color,transform] duration-150 ease-out hover:bg-gold/10 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-                  <ChevronRightIcon className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+            <EditorialStream
+              items={topRow}
+              duration={Math.max(20, topRow.length * 6.5)}
+              paused={paused || Boolean(selectedWish)}
+              onSelect={setSelectedWish}
+            />
+            {bottomRow.length > 0 && (
+              <>
+                <div className="mx-auto h-px w-24 bg-gold/25" aria-hidden="true" />
+                <EditorialStream
+                  items={bottomRow}
+                  reverse
+                  duration={Math.max(24, bottomRow.length * 7.5)}
+                  paused={paused || Boolean(selectedWish)}
+                  onSelect={setSelectedWish}
+                />
+              </>
             )}
-          </>
+          </div>
         )}
       </div>
+
+      {/* Minimal full-wish overlay when tapped */}
+      <AnimatePresence>
+        {selectedWish && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedWish(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-night/85 px-8 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Wish from ${selectedWish.name}`}>
+            <motion.div
+              initial={{ y: 10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 6, opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[340px] py-8 text-center">
+              <button
+                type="button"
+                onClick={() => setSelectedWish(null)}
+                aria-label="Close wish"
+                className="mx-auto mb-6 flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 text-gold-light transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light">
+                <XIcon className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <p className="font-serif text-[1.35rem] italic leading-[1.65] text-ivory">
+                “{selectedWish.message}”
+              </p>
+
+              <p className="mt-6 font-display text-xs uppercase tracking-[0.3em] text-gold-light">
+                — {selectedWish.name}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
