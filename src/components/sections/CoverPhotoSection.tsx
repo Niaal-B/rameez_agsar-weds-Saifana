@@ -22,7 +22,6 @@ export function CoverPhotoSection() {
         <p className="whitespace-nowrap font-script text-[clamp(2rem,9.5vw,2.6rem)] leading-tight text-ink">{invitation.groom}</p>
         <p className="font-script text-2xl leading-none text-gold-dark">&amp;</p>
         <p className="whitespace-nowrap font-script text-[clamp(2rem,9.5vw,2.6rem)] leading-tight text-ink">{invitation.bride}</p>
-        <p className="mt-3 font-display text-sm tracking-[0.4em] text-ink-soft">{invitation.dateShort}</p>
       </Reveal>
     </section>);
 

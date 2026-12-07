@@ -3,7 +3,7 @@ export const invitation = {
   bismillahTranslation: 'In the name of Allah, the Most Beneficent, the Most Merciful',
   tagline: ['Together', 'in faith'],
   bride: 'Saifana',
-  groom: 'Rameez Agsar',
+  groom: 'Rameez Agzar',
   ceremony: 'Nikah',
   dateShort: '09 · 01 · 2027',
   dateLong: '9 January 2027',
@@ -26,7 +26,7 @@ export const heroCard = {
     'We Cordially Invite You and Your Family to The',
     'Wedding Ceremony of Our Beloved Son'
   ],
-  groom: 'Rameez Agsar',
+  groom: 'Rameez Agzar',
   groomGrandparents: [
     'Grand S/o Late Kalanad Moidu, Late Kadeeja',
     '& Late Mudiakal Abbas, Beefathima'
@@ -72,7 +72,7 @@ export const images = {
 
 export const invitationMessage = [
 { text: 'In the name of Allah, the Most Beneficent, the Most Merciful. Mr. Muhammed Saleem & Mrs. Rabiya K cordially invite you to the Nikah of their son ' },
-{ text: 'Rameez Agsar', emphasis: true },
+{ text: 'Rameez Agzar', emphasis: true },
 { text: ' with ' },
 { text: 'Saifana', emphasis: true },
 { text: ' (D/O Mr. Muhammed K & Mrs. Thahira M). Your gracious presence and prayers will make our celebration truly blessed.' }];
@@ -93,7 +93,7 @@ export const timeline = [
 export const couple = {
   groom: {
     role: 'The Groom',
-    name: 'Rameez Agsar',
+    name: 'Rameez Agzar',
     lines: ['Son of Mr. Muhammed Saleem & Mrs. Rabiya K']
   },
   bride: {
