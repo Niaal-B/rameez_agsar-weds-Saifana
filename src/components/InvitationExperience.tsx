@@ -9,18 +9,54 @@ import { InvitationSection } from './sections/InvitationSection';
 import { HostsSection } from './sections/HostsSection';
 import { EventsSection } from './sections/EventsSection';
 import { RsvpSection } from './sections/RsvpSection';
+import { WishesSection } from './sections/WishesSection';
 import { ClosingSection } from './sections/ClosingSection';
-import { images, music } from '../data/invitation';
+import { images, music, rsvp } from '../data/invitation';
 import { useYouTubeAudio } from '../hooks/useYouTubeAudio';
-import type { Stage } from '../types/invitation';
+import type { Stage, WishItem } from '../types/invitation';
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
 export function InvitationExperience() {
   const [stage, setStage] = useState<Stage>('intro');
+  const [wishes, setWishes] = useState<WishItem[]>([]);
+  const [wishesLoading, setWishesLoading] = useState(Boolean(rsvp.endpoint));
   const reduceMotion = useReducedMotion();
   const scrollRef = useRef<HTMLDivElement>(null);
   const song = useYouTubeAudio(music.youtubeId, music.startSeconds);
+
+  useEffect(() => {
+    if (!rsvp.endpoint) {
+      setWishesLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    fetch(rsvp.endpoint)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data || !Array.isArray(data.wishes)) return;
+        const valid = data.wishes.filter(
+          (w: unknown): w is WishItem =>
+            typeof w === 'object' &&
+            w !== null &&
+            typeof (w as WishItem).name === 'string' &&
+            typeof (w as WishItem).message === 'string' &&
+            (w as WishItem).message.trim().length > 0
+        );
+        setWishes(valid);
+      })
+      .catch(() => {
+        // Ignore fetch errors if doGet is not deployed yet or offline
+      })
+      .finally(() => {
+        if (!cancelled) setWishesLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const holdClosed = reduceMotion ? 100 : 1100;
   const openDuration = reduceMotion ? 0.01 : 1.8;
@@ -78,7 +114,8 @@ export function InvitationExperience() {
               <InvitationSection />
               <EventsSection />
               <HostsSection />
-              <RsvpSection />
+              <RsvpSection onWishSubmitted={(wish) => setWishes((prev) => [wish, ...prev])} />
+              <WishesSection wishes={wishes} loading={wishesLoading} />
               <ClosingSection />
             </>
           }

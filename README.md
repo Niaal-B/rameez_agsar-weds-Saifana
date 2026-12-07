@@ -58,9 +58,34 @@ function doPost(e) {
     .createTextOutput(JSON.stringify({ status: 'ok' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var wishes = [];
+
+  // Skip header row (index 0); return newest wishes first without exposing phone numbers
+  for (var i = rows.length - 1; i >= 1; i--) {
+    var timestamp = rows[i][0];
+    var name = String(rows[i][1] || '').trim();
+    var message = String(rows[i][5] || '').trim();
+
+    if (name && message) {
+      wishes.push({
+        name: name,
+        message: message,
+        timestamp: timestamp ? new Date(timestamp).toISOString() : ''
+      });
+    }
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ wishes: wishes }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 ```
 
-3. Click **Deploy → New deployment → Web app**:
+3. Click **Deploy → New deployment → Web app** (or if updating an existing deployment, **Deploy → Manage deployments → Edit → Version: New version → Deploy**):
    - **Execute as**: `Me`
    - **Who has access**: `Anyone`
 4. Copy the Web App URL and set it as `VITE_RSVP_ENDPOINT` in `.env` (for local dev) and in Vercel **Project Settings → Environment Variables** (for production).

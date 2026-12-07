@@ -136,3 +136,10 @@ export const rsvp = {
   successTitle: 'JazakAllahu Khayran',
   successMessage: 'Thank you for your response. We look forward to celebrating with you, Insha Allah.'
 };
+
+export const wishesConfig = {
+  eyebrow: 'Blessings & Prayers',
+  title: 'Warm Wishes',
+  subtitle: 'Heartfelt duas and messages from family and friends.',
+  emptyMessage: 'Be the first to share your duas and blessings in the RSVP form above.'
+};

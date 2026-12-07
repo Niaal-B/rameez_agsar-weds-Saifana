@@ -3,12 +3,17 @@ import { CheckCircle2Icon, Loader2Icon, MailCheckIcon, SendIcon, UsersIcon } fro
 import { SectionHeading } from '../SectionHeading';
 import { Reveal } from '../Reveal';
 import { rsvp } from '../../data/invitation';
+import type { WishItem } from '../../types/invitation';
 
 type Attendance = 'yes' | 'no';
 
+type RsvpSectionProps = {
+  onWishSubmitted?: (wish: WishItem) => void;
+};
+
 const GUEST_COUNTS = ['1', '2', '3', '4', '5', '6+'] as const;
 
-export function RsvpSection() {
+export function RsvpSection({ onWishSubmitted }: RsvpSectionProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [attending, setAttending] = useState<Attendance>('yes');
@@ -56,6 +61,14 @@ export function RsvpSection() {
 
       if (!res.ok) {
         throw new Error(`Request failed (${res.status})`);
+      }
+
+      if (payload.message && onWishSubmitted) {
+        onWishSubmitted({
+          name: payload.name,
+          message: payload.message,
+          timestamp: new Date().toISOString()
+        });
       }
 
       setSubmitted(true);
